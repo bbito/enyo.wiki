@@ -1,5 +1,7 @@
 # AjaxSource.commit status check wrongly forces PUT
 ## Fix publicized 20170510
+http://forums.enyojs.com/discussion/comment/10737/#Comment_10737
+
 Fix is in branch: bbito-save-pre-commit-status
 * https://github.com/bbito/enyo/issues/2
 * https://github.com/bbito/enyo/tree/29b0bea48410e51829809896bcfb08f4b47bc22b
@@ -9,7 +11,9 @@ The above can be a standalone fix, but there are more issues with `Collection.st
 Note that comments starting with "//BB" should be stripped prior to PR and code should be double-checked for leading spaces since Enyo uses TAB indents.
 
 # Ongoing analysis of `Collection.status` and `Model.status`
-## enyo/States reference (https://github.com/enyojs/enyo/blob/aed402eded3bb5db1027c6fb7a4667856261a943/src/States.js)
+## enyo/States reference
+https://github.com/enyojs/enyo/blob/aed402eded3bb5db1027c6fb7a4667856261a943/src/States.js
+
 * NEW: 0x0001, //1
 * DIRTY: 0x0002, //2
 * CLEAN: 0x0004, //4
@@ -260,3 +264,13 @@ https://github.com/enyojs/enyo/blob/aed402eded3bb5db1027c6fb7a4667856261a943/src
 https://github.com/enyojs/enyo/blob/aed402eded3bb5db1027c6fb7a4667856261a943/test/tests/Collection.js
 
 https://github.com/enyojs/enyo/blob/aed402eded3bb5db1027c6fb7a4667856261a943/test/tests/Model.js
+
+## StateSupport methods are not used internally in the Enyo framework:
+### StateSupport.clearError is overloaded in Collection.js: Collection.clearError
+```
+clearError: function () {
+	return this.set('status', States.READY);
+},
+```
+https://github.com/enyojs/enyo/blob/aed402eded3bb5db1027c6fb7a4667856261a943/src/Collection.js#L1224
+
