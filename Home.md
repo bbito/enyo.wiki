@@ -233,4 +233,30 @@ this.status = (this.status | stat) & ~States.BUSY;
 ```
 https://github.com/enyojs/enyo/blob/aed402eded3bb5db1027c6fb7a4667856261a943/src/Model.js#L891
 
+### StateSupport.clearError
+```
+this.status = this.status & ~States.ERROR;
+```
+https://github.com/enyojs/enyo/blob/aed402eded3bb5db1027c6fb7a4667856261a943/src/StateSupport.js#L40
 
+### StateSupport.isError
+```
+return !! ((isNaN(status) ? this.status : status) & States.ERROR);
+```
+https://github.com/enyojs/enyo/blob/aed402eded3bb5db1027c6fb7a4667856261a943/src/StateSupport.js#L55
+
+### StateSupport.isBusy
+```
+return !! ((isNaN(status) ? this.status : status) & States.BUSY);
+```
+https://github.com/enyojs/enyo/blob/aed402eded3bb5db1027c6fb7a4667856261a943/src/StateSupport.js#L70
+### StateSupport.isReady
+```
+return !! ((isNaN(status) ? this.status : status) & States.READY);
+```
+https://github.com/enyojs/enyo/blob/aed402eded3bb5db1027c6fb7a4667856261a943/src/StateSupport.js#L85
+
+### Test files at /test/tests/ Collection.js & Model.js
+https://github.com/enyojs/enyo/blob/aed402eded3bb5db1027c6fb7a4667856261a943/test/tests/Collection.js
+
+https://github.com/enyojs/enyo/blob/aed402eded3bb5db1027c6fb7a4667856261a943/test/tests/Model.js
